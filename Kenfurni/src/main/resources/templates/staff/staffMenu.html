@@ -1,0 +1,64 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffMenu>>																				
+ * 概要　　　　　　：新規スタッフ登録画面
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>スタッフ用メニュー</title>
+    <link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+    <link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+		    <h1>スタッフ用メニュー</h1>
+		    <div id="form-area">
+				<div class="menu-container">
+		    <!-- 発送一覧・在庫一覧：全員表示 -->
+		    <button class="blue" th:onclick="|location.href='@{/staff/sendlist}'|">発送一覧</button>
+		    <button class="blue" th:onclick="|location.href='@{/staffProductStock}'|">商品在庫一覧</button>
+			
+			
+		    <!-- 売上一覧・会員一覧：社員・契約・委託（1,2,3） -->
+		    <th:block th:if="${#lists.contains(authorityList0to2, staffAuthorityFlag)}">
+				
+		        <button class="blue" th:onclick="|location.href='@{/staffEarningsList}'|">売上一覧</button>
+		        <button class="blue" th:onclick="|location.href='@{/staffMemberList}'|">会員一覧</button>
+		        
+		    </th:block>
+			
+			
+		    <!-- 分類一覧・登録：社員・契約（1,2） -->
+		    <th:block th:if="${#lists.contains(authorityList0to1, staffAuthorityFlag)}">
+				
+		        <button class="red" th:onclick="|location.href='@{/staffCategoryList}'|">分類一覧</button>
+				<!-- 空のボタンで調整（見せない） -->
+<button class="invisible-button" disabled style="visibility: hidden;">空白</button>
+		        <button class="red" th:onclick="|location.href='@{/staffCategoryRegist}'|">大分類登録</button>
+		        <button class="red" th:onclick="|location.href='@{/staffSubcategoryRegist}'|">中分類登録</button>
+		    	
+		    </th:block>
+		    <!-- 商品・社員関連：社員のみ（1） -->
+		    <th:block th:if="${staffAuthorityFlag == '0'}">
+		        <button class="red" th:onclick="|location.href='@{/staffProductList}'|">商品一覧</button>
+		        <button class="red" th:onclick="|location.href='@{/staffProductRegist}'|">商品登録</button>
+
+		        <button class="red" th:onclick="|location.href='@{/staffList}'|">社員一覧</button>
+		        <button class="red" th:onclick="|location.href='@{/staffRegist}'|">社員登録</button>
+		    </th:block>
+		</main>	
+	</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* 
+	cart.htmスタイルシート	
+*/
+
+@charset "UTF-8";
+
+/* ----- .button-container設定 ----- */
+.button-container {
+    display: flex;
+    gap: 10px; /* ボタンの間にスペース */
+    margin-bottom: 20px; /* 下のコンテンツと余白 */
+}
+
+/* ----- .cart-button設定 ----- */
+.spaced-button {
+	margin-top: 20px;
+}
+
+
+/* ----- .button設定 ----- */
+.button {
+	background-color: #007d7b;
+	color: white;
+	border: none;
+	padding: 5px 12px;
+	font-size: 13px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+/* ----- .label-cell設定 ----- */
+.label-cell {
+    width: 150px;
+}
+
+/* ----- .price設定 ----- */
+.price {
+	font-size: 3.0em;
+	color: #888888;
+	text-decoration: line-through;
+	text-decoration-thickness: 1px;
+	text-decoration-color: #888888;
+}
+
+/* ----- .error設定 ----- */
+.error {
+	color: red;
+	font-size: 16px;
+}

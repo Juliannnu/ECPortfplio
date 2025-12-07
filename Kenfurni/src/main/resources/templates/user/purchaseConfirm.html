@@ -1,0 +1,104 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<purchaseConfirm>>																				
+ * 概要　　　　　　：商品購入確認HTML
+ *													
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/10>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>商品購入確認</title>
+  <link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+  <link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+  <link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="wrapper">
+ <header th:insert="~{user/header :: header_area}"></header>
+ <main>
+<h1>商品購入確認</h1>
+
+<button th:onclick="|location.href='@{/top}'|">トップ画面に戻る</button>
+
+<!-- 商品明細 -->
+<table>
+  <thead>
+    <tr>
+      <th>画像</th>
+      <th>商品情報</th>
+      <th>数量</th>
+      <th>小計</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="item : ${cartDisplayList}">
+      <td><img th:src="@{'/image/item/' + ${item.productImage}}" width="100" height="100"></td>
+      <td>
+        <span th:text="${item.productName}"></span><br>
+        <span th:text="${item.productPrice} + ' 円'"></span><br>
+        <span th:text="${item.productDiscountPrice} + ' 円（割引後）'"></span>
+      </td>
+      <td><span th:text="${item.productQuantity} + ' 個'"></span></td>
+      <td><span th:text="${item.productSubtotal} + ' 円'"></span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 金額・ポイント再計算 -->
+<form th:action="@{/purchaseConfirm}" method="post">
+  <table class="summary">
+    <tr>
+      <td>合計金額</td>
+      <td th:colspan="2" th:text="${loginSession.totalPrice} + ' 円'">0 円</td>
+    </tr>
+    <tr>
+      <td>購入確定時保有ポイント</td>
+      <td th:colspan="2" th:text="${loginSession.memberPoint} + ' pt'">0 pt</td>
+    </tr>
+    <tr>
+      <td>今回使用ポイント<br><span style="font-size: 12px;">1pt = 100円</span></td>
+      <td class="form-inline">
+        <input type="number" name="usedPoint"
+               th:value="${loginSession.usePoint}"
+               min="0" th:attr="max=${loginSession.memberPoint}"> pt
+      </td>
+      <td class="center">
+        <button type="submit" class="button">再計算</button>
+      </td>
+    </tr>
+    <tr>
+      <td>使用ポイント額</td>
+      <td th:colspan="2" th:text="'- ' + ${loginSession.usePoint * 100} + ' 円'">-0 円</td>
+    </tr>
+    <tr>
+      <td>今回購入合計金額</td>
+      <td th:colspan="2" th:text="${loginSession.totalPrice - loginSession.usePoint * 100} + ' 円'">0 円</td>
+    </tr>
+    <tr>
+      <td>送料</td>
+      <td th:colspan="2">オープンキャンペーン中送料無料</td>
+    </tr>
+    <tr>
+      <td class="highlight">請求額</td>
+      <td class="highlight" th:colspan="2" th:text="${loginSession.pointUseTotalPrice} + ' 円'">0 円</td>
+    </tr>
+  </table>
+</form>
+
+<!-- 支払い方法へ -->
+<div class="center" style="margin-top: 20px;">
+  <form th:action="@{/purchaseConfirm/next}" method="post" th:object="${purchaseWrapperForm}">
+    <button type="submit" class="button">支払へ</button>
+  </form>
+</div>
+</main>
+	</div>
+</body>
+</html>

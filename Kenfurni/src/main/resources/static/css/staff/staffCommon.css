@@ -1,0 +1,119 @@
+@charset "UTF-8";
+/* ヘッダー全体：横並び配置 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #e6e6fa;
+  padding: 10px 20px;
+  border-bottom: 2px solid #d3d3d3;
+}
+
+/* ヘッダー左側（ロゴとタイトル） */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ヘッダー右側（ユーザー名、権限、ログアウトボタン） */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+/* ロゴ画像のサイズ調整 */
+.header-left img.logo {
+  height: auto;
+  max-height: 100px;
+}
+
+/* タイトルの調整 */
+.header-left h1 {
+  margin: 0;
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+/* ログアウトボタン専用スタイル（共通ボタンとは分ける） */
+.logout-button {
+  background-color: #ff8c00;
+  color: white;
+  padding: 6px 12px;
+  font-weight: bold;
+}
+
+/*ボディ*/
+/* 共通レイアウト設定 */
+body {
+  background-color: #e6e6fa;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* 全体幅 */
+#wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 水平線 */
+hr.page-divider {
+  width: 80%;
+  margin: 0 auto 24px auto;
+  border: none;
+  border-top: 2px solid #aaa;
+}
+
+/* ボタン基本スタイル */
+button, .btn, input[type="submit"] ,input[type="button"]{
+
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 5px;
+  color: white;
+  background-color: #008080; /* デフォルト色 */
+/*  display: block;*/
+  /*margin-left: auto;
+  margin-right: auto;*/
+}
+
+#form-area {
+  margin: 30px auto;
+  width: fit-content;
+  text-align: left;
+}
+
+main h1 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #aaa;
+  padding-bottom: 4px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 300px;
+  height: 36px;
+  padding: 0 10px;
+  font-size: 14px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+input[type="submit"]:hover {
+  background-color: #006666;
+}
+.error, .errors {
+  color: red;
+  font-size: 13px;
+  margin-left: 10px;
+  white-space: nowrap;
+}

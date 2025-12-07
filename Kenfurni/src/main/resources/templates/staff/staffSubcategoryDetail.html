@@ -1,0 +1,75 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffSubcategoryDetail>>																				
+ * 概要　　　　　　：中分類詳細画面
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<title>分類情報更新</title>
+		<link th:href="@{/css/staff/staffCategoryList.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+	</head>
+<body>
+	<div id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用分類情報更新(中分類)画面</h1>
+			<div class="message-area" th:if="${message != null and !#strings.isEmpty(message)}">
+				<p th:text="${message}"></p>
+			</div>
+			<form th:action="@{/staffCategoryList}" method="get">
+				<input type="submit" value="分類一覧に戻る">
+			</form>
+			<form th:action="@{/staffMenu}" method="get">
+				<input type="submit" value="メニューに戻る">
+			</form>
+			<hr>
+			
+			<form th:action="@{/staffSubcategoryDetail}" th:object="${categoryForm}" method="post">
+				<table>
+					<tr>
+						<input type="radio" th:field="*{validFlag}" value="0">有効
+						<input type="radio" th:field="*{validFlag}" value="9">無効
+					</tr>
+					<tr>
+						<th>大分類コード</th>
+						<td><p th:text="*{categoryId}"></p></td>
+					</tr>
+					<tr>
+						<th>大分類名</th>
+						<td><p th:text="*{categoryName}"></p></td>
+						<p th:if="${#fields.hasErrors('categoryName')}" th:errors="*{categoryName}" class="errors"> </p>
+					</tr>
+					<tr>
+						<th>中分類コード</th>
+						<td><p th:text="*{subcategoryId}"></p></td>
+					</tr>
+					<tr>
+						<th>中分類名</th>
+						<td><input type="text" th:field="*{subcategoryName}"></td>
+						<p th:if="${#fields.hasErrors('subcategoryName')}" th:errors="*{subcategoryName}" class="errors"> </p>
+					</tr>
+				</table>
+				<div>
+					<input type="hidden" th:field="*{categoryName}">
+					<input type="hidden" th:field="*{categoryId}">
+					<input type="hidden" th:field="*{subcategoryId}">
+					<input type="submit" name="action" value="更新"> 
+					<input type="submit" name="action" value="リセット"> 
+				</div>
+			</form>
+		</main>
+		<footer></footer>
+	</div>
+</body>
+</html>

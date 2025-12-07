@@ -1,0 +1,72 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffSubcategoryRegist>>																				
+ * 概要　　　　　　：中分類登録画面
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<title>中分類登録</title>
+		<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+	</head>
+<body>
+	<div id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用中分類登録</h1>
+			<div class="message-area" th:if="${message != null and !#strings.isEmpty(message)}">
+				<p th:text="${message}"></p>
+			</div>
+			
+			<form th:action="@{/staffMenu}" method="get">
+				<input type="submit" value="メニューに戻る">
+			</form>
+			<hr>
+			<div>
+				<form th:action="@{/staffSubcategoryRegist}" th:object="${categoryForm}" method="post">
+					<div>
+						<select name="categoryId" id="categoryDropdown">
+							<option th:value="${null}" th:selected="${selectedCategoryId == null}">カテゴリーを選択してください</option>
+							<option th:each="category : ${categoryList}" th:value="${category.categoryId}"
+								th:text="${category.categoryName}"
+								th:selected="${selectedCategoryId != null and selectedCategoryId == category.categoryId}">
+							</option>
+						</select>
+					</div>
+					<div>
+						<p th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}" class="errors"> </p>
+						<p th:if="${#fields.hasErrors('subcategoryName')}" th:errors="*{subcategoryName}" class="errors"> </p>
+						<span>中分類名</span>
+						<input type="text" th:field="*{subcategoryName}">
+						<input type="submit" value="登録"> 
+					</div>
+				</form>
+			</div>
+			<div id="subcategoryTable">
+				<h3>登録済の中分類リスト</h3>
+				<table>
+					<tr>
+						<th class="subcategoryId">中分類コード</th>
+						<th class="subcategoryName">中分類名</th>
+						<th class="validFlag"></th>
+					</tr>
+					<tbody id="subcategoryTableBody">
+						<!-- JSから<tr>をここに追加 -->
+					</tbody>
+				</table>
+			</div>
+		</main>
+		<footer></footer>
+	</div>
+	<script src="/javascript/staff/staffSubcategoryRegist.js"></script>
+</body>
+</html>

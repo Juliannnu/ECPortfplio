@@ -1,0 +1,195 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffSendList.html>>																				
+ * 概要　　　　　　：発送一覧画面の表示の表示																			
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/17>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="wrapper">
+	<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用発送一覧</h1>
+			<div class="form-area">
+
+                <!-- エラーメッセージ -->
+				<div class="form-row" th:if="${staffSendError}">
+					<span th:text="${staffSendError}" class="errors"></span>
+				</div>
+			
+				<!-- メニューに戻る -->
+				<div class="form-row">
+					<form th:action="@{/staffMenu}" method="get">
+						<input type="submit" value="メニューに戻る" class="btn">
+					</form>
+				</div>
+				
+				<!-- 検索フォーム -->
+				<form th:action="@{/staff/sendlist}" method="post">
+					<div class="form-row">
+						<label> <input type="radio" name="status" value="未発送" th:checked="${status == null or status == '未発送'}">未発送
+						</label>
+					</div>
+
+					<div class="form-row">
+						<label> <input type="radio" name="status" value="発送済" th:checked="${status == '発送済'}">発送済
+						</label>
+					</div>
+
+					<div class="form-row">
+						<label for="date" class="disp-block">日付</label> <input type="text"
+							name="date" size="50" placeholder="yyyyMMdd形式" th:value="${date}">
+					</div>
+
+					<div class="form-row">
+					
+						<input type="submit" value="検索" class="btn">
+					</div>
+				</form>
+				
+				<!-- 発送フォーム(未発送選択時のみ) -->
+				<form th:action="@{/staff/sendlist}" method="post" th:if="${status == '未発送'}">
+					<input type="hidden" name="status" value="未発送">
+					<input type="hidden" name="date"  th:value="${date}">
+					<input type="hidden" name="checkAll" value="OK">
+					
+				<div class="form-row" th:if="${sendList != null and #lists.size(sendList) > 0}">
+				
+				<!-- 発送ボタン -->
+				<div class="form-row">
+					<input type="submit" value="発送" class="btn">
+				</div>
+					
+					<table>
+						<tr>
+							<th>郵便番号</th>
+							<th>住所</th>
+							<th>電話番号</th>
+							<th>氏名</th>
+						</tr>
+					</table>
+
+					<table>
+						<tr>
+							<th>購入ID</th>
+							<th>購入日</th>
+							<th>支払方法</th>
+							<th>請求金額</th>
+						</tr>
+					</table>
+
+					<table>
+						<tr>
+							<th>商品名</th>
+							<th>数量</th>
+							<th>金額</th>
+						</tr>
+					</table>
+					<label>未発送：<span
+						th:text="${sendList != null ? #lists.size(sendList) : 0}"></span>件
+						<input type="checkbox" id="checkAll">一括チェック
+					</label>
+                </div>
+	
+				<div class="form-row" th:if="${sendList != null and #lists.size(sendList) > 0}">
+					<table>
+						<tbody>
+							<tr th:each="purchase : ${sendList}">
+								<td colspan="12">
+									<div>
+									発送予定日付：
+									<span th:text="${#dates.format(purchase.sendScheduleDay, 'yyyy-MM-dd')}"></span>
+									</div>
+									<div>
+										<span th:text="${purchase.memberPost}">郵便番号</span> 
+										<span th:text="${purchase.memberAddress}">住所</span> 
+										<span th:text="${purchase.memberPhone}">電話番号</span>
+										<span th:text="${purchase.memberName}">氏名</span>
+										<input type="checkbox" name="purchaseIds" th:value="${purchase.purchaseId}" class="item-check">
+									</div>
+									<div>
+										<span th:text="${purchase.purchaseId}">購入ID</span>
+										<span th:text="${purchase.purchaseDay}">購入日</span> 
+										<span th:text="${purchase.memberPayment == 1 ? 'クレジットカード' : (purchase.memberPayment == 9 ? '現金' : 'その他')}">支払方法</span>
+										<span th:text="${purchase.usedPointTotalAmount}">請求金額</span>
+									</div>
+									<div th:each="item : ${purchase.items}">
+										<span th:text="${item.productName}">商品名</span>
+										<span th:text="${item.purchaseProductQuantity} + '個'">個数</span>
+										<span th:text="${item.productPrice} + '円'">金額</span>
+									</div>	
+									<hr>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</form>
+			</div>
+	
+	
+	<!-- 発送済み一覧(satuts == 発送済のとき) -->
+	<div class="form-row" th:if="${status == '発送済' and sendList != null and #lists.size(sendList) > 0}">
+		<table>
+			<tbody>
+				<tr th:each="purchase : ${sendList}">
+					<td colspan="12">
+						<div>
+							発送予定日付：
+							<span th:text="${#dates.format(purchase.sendScheduleDay, 'yyyy-MM-dd')}"></span>
+						</div>
+						<div>
+							<span th:text="${purchase.memberPost}">郵便番号</span> 
+							<span th:text="${purchase.memberAddress}">住所</span> 
+							<span th:text="${purchase.memberPhone}">電話番号</span>
+							<span th:text="${purchase.memberName}">氏名</span>
+						</div>
+						<div>
+							<span th:text="${purchase.purchaseId}">購入ID</span>
+							<span th:text="${purchase.purchaseDay}">購入日</span> 
+					 		<span th:text="${purchase.memberPayment == 1 ? 'クレジットカード' : (purchase.memberPayment == 9 ? '現金' : 'その他')}">支払方法</span>
+							<span th:text="${purchase.usedPointTotalAmount}">請求金額</span>
+						</div>
+						<div th:each="item : ${purchase.items}">
+							<span th:text="${item.productName}">商品名</span>
+							<span th:text="${item.purchaseProductQuantity} + '個'">個数</span>
+							<span th:text="${item.productPrice} + '円'">金額</span>
+						</div>	
+						<hr>
+					</td>
+				</tbody>
+			</table>
+		</div>
+	</main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+	const checkAll = document.getElementById('checkAll');
+	const itemChecks = document.querySelectorAll('.item-check');
+	
+	checkAll.addEventListener('change', () => {
+		const isChecked = checkAll.checked;
+		itemChecks.forEach(cb => cb.checked = isChecked);
+	});
+	
+	itemChecks.forEach(cb => {
+		cb.addEventListener('change', () => {
+			checkAll.checked =Array.from(itemChecks).every(cb => cb.checked);
+		});
+	});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<memberModify.html>>																				
+ * 概要　　　　　　：処理概要を記述																				
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/11>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>会員情報確認画面</title>
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" th:href="@{/css/user/header.css}" />
+</head>
+
+<body>
+	<header th:insert="~{user/header :: header_area}"></header>
+	<div id="wrapper">
+
+		<main>
+			<h1>会員情報確認</h1>
+			<hr>
+			<p>登録されました。以下の情報を大事に保管するようにしてください。</p>
+
+			<div id="form-area">
+				<div class="form-row">
+					<div class="title">
+						<label for="memberId">会員ID</label>
+						<span th:text="${memberForm.memberId}"></span>
+					</div>
+					<div class="content"></div>
+
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberMail">メールアドレス</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.memberMail}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberPassword">パスワード</label>
+					</div>
+					<div class="content"></div>
+					<span>セキュリティ対策のため表示していません</span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberName">名前</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.memberName}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberKana">名前（カナ）</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.memberKana}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberPost">郵便番号</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.memberPost}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberAddress">住所</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.memberAddress}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberPhone">電話番号</label>
+					</div>
+					<div class="memberPhone"></div>
+					<span th:text="${memberForm.memberPhone}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberBirthday">生年月日</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.memberBirthday}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="memberPayment">支払方法</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.memberPayment}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="creditType">クレジットカード種類</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.creditType}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="creditNumber">クレジットカード番号</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.creditNumber}"></span>
+				</div>
+
+				<div class="form-row">
+					<div class="title">
+						<label for="creditName">クレジットカードサイン名</label>
+					</div>
+					<div class="content"></div>
+					<span th:text="${memberForm.creditName}"></span>
+				</div>
+
+				<div class="form-row">
+					<form th:action="@{/top}" method="get">
+						<input type="submit" value="確認終了 " class="btn">
+					</form>
+				</div>
+			</div>
+
+
+			<footer>
+				<div class="copyright">
+				</div>
+			</footer>
+
+		</main>
+	</div>
+</body>
+
+</html>

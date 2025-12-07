@@ -1,0 +1,64 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<login.html>>																				
+ * 概要　　　　　　：ログイン画面の表示																			
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/10>> 																			
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ログイン</title>
+<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+<link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="wrapper">
+
+		<header th:insert="~{user/header :: header_area}"></header>
+
+		<main>
+			<h1>ログイン</h1>
+			<div id="form-area">
+				<form th:action="@{/top}" method="get">
+					<input type="submit" value="トップ画面に戻る" class="btn">
+				</form>
+
+				<div class="form-row" th:if="${loginError}">
+					<span th:text="${loginError}" class="errors"></span>
+				</div>
+
+			</div>
+			<form th:action="@{/login}" th:object="${loginForm}" method="post">
+				<table>
+					<tr>
+						<td><label for="loginId" class="disp-block">ユーザー名</label></td>
+						<td><input th:field="*{loginId}" size="50"
+							placeholder="会員IDもしくはメールアドレス"></td>
+						<td><span th:if="${#fields.hasErrors('loginId')}"
+							th:errors="*{loginId}" class="errors">a</span></td>
+					</tr>
+					<tr>
+						<td><label for="password" class="disp-block">パスワード</label></td>
+						<td><input type="password" th:field="*{password}" size="50"></td>
+						<td><span th:if="${#fields.hasErrors('password')}"
+							th:errors="*{password}" class="errors"></span></td>
+					</tr>
+				</table>
+				<div id="form-area">
+					<input type="submit" value="ログイン" class="btn"> <br> <a
+						th:href="@{/reissue}">パスワードを忘れた方はこちらへ</a>
+				</div>
+			</form>
+
+		</main>
+	</div>
+
+</body>
+</html>

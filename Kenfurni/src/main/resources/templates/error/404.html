@@ -1,0 +1,35 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<404.html>>																				
+ * 概要　　　　　　：処理概要を記述																				
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/11>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>システムエラー</title>
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" th:href="@{/css/user/header.css}" />
+	
+</head>
+
+<body>
+	<header th:insert="~{user/header :: header_area}"></header>
+	<div id="wrapper">
+		<main>
+  <h1>申し訳ありません</h1>
+  <div id="form-area">
+  <p th:text="${errorMessage}">404システムエラーが発生しました。</p>
+  <a th:href="@{/}">トップに戻る</a>
+  </div>
+		</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<productDetail>>																				
+ * 概要　　　　　　：商品詳細画面を表示																			
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025年6月10日>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+	
+<head>
+	<meta charset="UTF-8">
+	<title>Page Title</title>
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/productDetail.css}" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<div id="wrapper">
+		<header th:insert="~{user/header :: header_area}"></header>
+		<main>
+			<h1>商品詳細</h1>
+			<hr>
+			<div class="button-container">
+				<form th:action="@{/top}" method="get">
+					<input class="button" type="submit" name="top" value="TOP画面"><br>
+				</form>
+				<form th:action="@{/cart}" method="get">
+					<input class="button" type="submit" name="cart" value="カート画面"><br>
+				</form>
+			</div>
+
+			<span th:if="${subcategoryName != null}" th:text="|${categoryName} > ${subcategoryName}|"></span>
+
+			<form th:action="@{/productDetail}" th:object="${productForm}" method="post">
+				<table border="1">
+					<tr>
+						<td rowspan="10">
+							<img th:src="@{'/image/item/' + ${productForm.productImage}}"
+								th:alt="${productForm.productName}" width="100">
+						</td>
+						<td class="label-cell">商品コード</td>
+						<td th:text="${productForm.productId}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">商品名</td>
+						<td th:text="${productForm.productName}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">サイズ</td>						
+						<td th:text="${productForm.productSize}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">色</td>
+						<td th:text="${productForm.productColor}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">素材</td>
+						<td th:text="${productForm.productMaterial}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">重量</td>
+						<td th:text="${productForm.productWeight}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">梱包サイズ</td>
+						<td th:text="${productForm.productPackingsize}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">製造国</td>
+						<td th:text="${productForm.productManufacture}"></td>
+					</tr>
+					<tr>
+						<td class="label-cell">発売年月日</td>
+						<td th:text="${formattedSaleDate}"></td>						
+						<!--
+						<td th:text="${#dates.format(productForm.productSaleStartday, 'yyyy年MM月dd日')}"></td>
+						-->
+					</tr>
+					<tr>
+						<td class="label-cell">価格</td>
+						<td class="Price"
+							th:text="${productForm.productDiscountPrice != '0' ? #numbers.formatInteger(productForm.productDiscountPrice, 3, 'COMMA') + '円' : #numbers.formatInteger(productForm.productPrice, 3, 'COMMA') + '円'}">
+						</td>
+					</tr>
+					<td colspan="3">
+						<p th:text="${productForm.comment}"></p>
+					</td>
+				</table>
+
+				<!--  対象商品がcartListに追加されている場合、ボタンを非アクティブor非表示　-->
+				<input type="hidden" name="categoryName" th:value="${categoryName}">
+				<input type="hidden" name="subcategoryName" th:value="${subcategoryName}">
+				<input type="hidden" name="formattedSaleDate" th:value="${formattedSaleDate}">
+				<input type="hidden" name="productSaleStartday" th:value="${productForm.productSaleStartday}">
+				<input type="hidden" name="productId" th:value="${productForm.productId}">
+				<input type="hidden" name="productName" th:value="${productForm.productName}">
+				<input type="hidden" name="productImage" th:value="${productForm.productImage}">
+				<input type="hidden" name="productPrice" th:value="${productForm.productPrice}">
+				<input type="hidden" name="productDiscountPrice" th:value="${productForm.productDiscountPrice}">
+				<input type="hidden" name="inputProductName" th:value="${inputProductName}">
+				<!-- 商品がカートに含まれていない場合のみ「カートに追加」ボタン表示 -->
+				<div class="spaced-button">
+					<th:block th:if="${!#lists.contains(cartProductIdList, productForm.productId)}">
+						<input class="button" type="submit" value="カートに追加">
+					</th:block>
+					<!-- すでにカートにある場合は非アクティブなボタン -->
+					<th:block th:if="${#lists.contains(cartProductIdList, productForm.productId)}">
+						<input type="submit" value="追加済み" disabled>
+					</th:block>
+				</div>
+			</form>
+		</main>
+	</div>
+</body>
+
+</html>

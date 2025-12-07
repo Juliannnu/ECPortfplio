@@ -1,0 +1,99 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffProductList>>																				
+ * 概要　　　　　　：商品検索
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/25>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>スタッフ用商品一覧</title>
+	<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+	
+</head>
+
+<body>
+	<div id="wrapper">
+			<header th:insert="~{staff/staffHeader :: header_area}"></header>
+
+		<main>
+			<h1>スタッフ用商品一覧</h1>
+			<div id="form-area">
+			<p th:if="${message != null and !#strings.isEmpty(message)}" th:text="${message}"  style="color:red"></p>
+			
+
+
+			
+				<form th:action="@{/staffMenu}" method="get">
+					<input type="submit" name="staffMenu" value="メニュー画面"><br>
+				</form>
+			</div>
+
+			<div>
+				<form th:action="@{/staffProductList/category}" method="post">
+					<select name="categoryId" id="categoryDropdown">
+						<option value="未選択" th:selected="${selectedCategoryId == null}">選択してください</option>
+						<option th:each="category : ${categoryList}" th:value="${category.categoryId}"
+							th:text="${category.categoryName}"
+							th:selected="${selectedCategoryId != null and selectedCategoryId == category.categoryId}">
+						</option>
+					</select>
+					<div>
+						<input type="submit" value="カテゴリを選択">
+					</div>
+				</form>
+			</div>
+
+			<div>
+				<form id="search" th:action="@{/staffProductList/search}" method="post">
+					<input type="hidden" name="categoryId" th:value="${selectedCategoryId}" />
+
+					<select name="subcategoryId" id="subcategoryDropdown">
+						<option value="未選択">選択してください</option>
+						<option th:each="subcategory : ${subcategoryList}" th:value="${subcategory.subcategoryId}"
+							th:text="${subcategory.subcategoryName}"
+							th:selected="${selectedSubcategoryId != null and selectedSubcategoryId == subcategory.subcategoryId}">
+						</option>
+					</select>
+				</form>
+			</div>
+	</div>
+
+	<input type="submit" value="検索" form="search">
+
+	<table>
+		<tr>
+			<th >大分類</th>
+			<th >中分類</th>
+			<th class="label-cell">商品コード</th>
+			<th >商品名</th>
+			<th class="label-cell">通常価格</th>
+			<th >割引価格</th>
+		</tr>
+		<tr th:each="product : ${searchProductList}">
+			<td th:text="${categorySession.categoryName}"></td>
+			<td th:text="${categorySession.subcategoryName}"></td>
+			<td th:text="${product.productId}"></td>
+			<td><a th:href="@{'/staffProductDetail'(productId=${product.productId})}" th:text="${product.productName}"></a>
+			</td>
+			<td th:text="${#numbers.formatInteger(product.productPrice, 3, 'COMMA') + '円'}"></td>
+			<td
+				th:text="${product.productDiscountPrice != '0' ? #numbers.formatInteger(product.productDiscountPrice, 3, 'COMMA') + '円' : '-'}">
+			</td>
+		</tr>
+	</table>
+	</main>
+	</div>
+</body>
+
+</html>

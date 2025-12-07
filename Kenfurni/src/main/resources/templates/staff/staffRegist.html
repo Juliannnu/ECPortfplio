@@ -1,0 +1,79 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffRegist>>																				
+ * 概要　　　　　　：新規スタッフ登録画面
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>新規スタッフ登録画面</title>
+<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="wrapper">
+	<header th:insert="~{staff/staffHeader :: header_area}"></header>
+	<main>
+	<h1>社員登録</h1>
+	<div id="form-area">
+	<form th:action="@{/staffMenu}" method="get">
+		<button type="submit">メニューに戻る</button>
+	</form>
+	<th:block th:if="${message != null}"><p th:text="${message}" style="color:red"></p></th:block>
+	<th:block th:if="${message == null}"><br></th:block>
+	<form th:action="@{/staffRegist}" th:object="${staffRegistWrapperForm}" method="post">
+		
+		<table>
+			<tr>
+  <td><label for="name">社員名</label></td>
+  <td><input type="text" th:field="*{staffForm.staffName}"></td>
+    <td th:if="${#fields.hasErrors('staffForm.staffName')}" th:errors="*{staffForm.staffName}" style="color:red"></td>
+</tr>
+<tr>
+  <td><label for="name">社員名（カナ）</label></td>
+  <td><input type="text" th:field="*{staffForm.staffKana}"></td>
+    <td th:if="${#fields.hasErrors('staffForm.staffKana')}" th:errors="*{staffForm.staffKana}" style="color:red"></td>
+</tr>
+<tr>
+  <td><label for="name">パスワード</label></td>
+  <td><input type="password" th:field="*{staffForm.staffPassword}"></td>
+    <td th:if="${#fields.hasErrors('staffForm.staffPassword')}" th:errors="*{staffForm.staffPassword}" style="color:red"></td>
+</tr>
+<tr>
+<td><label for="name">確認パスワード</label></td>
+<td><input type="password" th:field="*{secondStaffPassword}"></td>
+<td th:if="${#fields.hasErrors('secondStaffPassword')}" th:errors="*{secondStaffPassword}" style="color:red"></td>
+</tr>
+<tr>
+  <td>権限</td>
+  <td>
+    <select th:field="*{staffForm.staffAuthorityFlag}">
+      <option value="0">社員</option>
+      <option value="1">契約</option>
+      <option value="2">委託</option>
+      <option value="5">アルバイト</option>
+      <option value="9">その他</option>
+    </select>
+    </td>
+    <td th:if="${#fields.hasErrors('staffForm.staffAuthorityFlag')}" th:errors="*{staffForm.staffAuthorityFlag}" style="color:red"></td>
+</tr>
+<tr>
+  <td><label for="name">登録年月日</label></td>
+  <td><input type="date" th:field="*{staffForm.staffRegistday}"></td>
+    <td th:if="${#fields.hasErrors('staffForm.staffRegistday')}" th:errors="*{staffForm.staffRegistday}" style="color:red"></td>
+</tr>
+		</table>
+			<th:block th:if="${message != '登録されました。以下の情報を大事に保管するようにしてください。'}"><input type="submit" value="登録"></th:block>
+	</form>
+	</div>
+	</main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffListDetail>>																				
+ * 概要　　　　　　：スタッフ情報変更画面
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>スタッフ情報変更画面</title>
+<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ詳細変更</h1>
+			<div id="form-area">
+				<button th:onclick="|location.href='@{/staffList}'|">一覧へ</button>
+		        <button th:onclick="|location.href='@{/staffMenu}'|">メニューに戻る</button>
+<form th:action="@{/staffListDetail}" th:object="${staffForm}" method="post">
+    <table>
+		<th:block th:if="${message != null}"><p th:text="${message}" style="color:red"></p></th:block>
+        <tr>
+            <td>ステータス</td>
+            <td>
+                <input type="radio" th:field="*{validFlag}" value="0" /> 有効
+                <input type="radio" th:field="*{validFlag}" value="9" /> 無効
+            </td>
+                <td th:if="${#fields.hasErrors('validFlag')}" th:errors="*{validFlag}" class="errors"> </td>
+        </tr>
+        <tr>
+            <td>社員ID</td>
+            <td><input type="text" th:field="*{staffId}" readonly /></td>
+            <td th:if="${#fields.hasErrors('staffId')}" th:errors="*{staffId}" class="errors"> </td>
+            
+        </tr>
+        <tr>
+            <td>社員名</td>
+            <td><input type="text" th:field="*{staffName}" /></td>
+            <td th:if="${#fields.hasErrors('staffName')}" th:errors="*{staffName}" class="errors"> </td>
+            
+        </tr>
+        <tr>
+            <td>社員名(カナ)</td>
+            <td><input type="text" th:field="*{staffKana}" /></td>
+            <td th:if="${#fields.hasErrors('staffKana')}" th:errors="*{staffKana}" class="errors"> </td>
+            
+        </tr>
+        <tr>
+            <td>パスワード</td>
+            <td><input type="text" th:field="*{staffPassword}" /></td>
+            <td th:if="${#fields.hasErrors('staffPassword')}" th:errors="*{staffPassword}" class="errors"> </td>
+            
+        </tr>
+        <tr>
+            <td>権限</td>
+            <td>
+                <select th:field="*{staffAuthorityFlag}">
+                    <option value="0">社員</option>
+                    <option value="1">契約</option>
+                    <option value="2">委託</option>
+                    <option value="5">アルバイト</option>
+                    <option value="9">その他</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>登録年月日</td>
+            <td><input type="text" th:field="*{staffRegistday}" placeholder="yyyy-MM-dd" /></td>
+            <td th:if="${#fields.hasErrors('staffRegistday')}" th:errors="*{staffRegistday}" class="errors"> </td>
+        </tr>
+        <tr>
+            <td>無効年月日</td>
+            <td><input type="text" th:field="*{staffRetirementday}" placeholder="yyyy-MM-dd" /></td>
+            <td th:if="${#fields.hasErrors('staffRetirementday')}" th:errors="*{staffRetirementday}" class="errors"> </td>
+        </tr>
+    </table>
+    <button type="submit">更新</button>
+</form>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

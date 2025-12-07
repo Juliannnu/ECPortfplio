@@ -1,0 +1,88 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffCategoryList>>																				
+ * 概要　　　　　　：カテゴリ一覧
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<title>分類一覧</title>
+		<link th:href="@{/css/staff/staffCategoryList.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+	</head>
+<body>
+	<div id="wrapper">
+	<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用分類一覧画面</h1>
+			<div class="message-area" th:if="${message != null and !#strings.isEmpty(message)}">
+				<p th:text="${message}"></p>
+			</div>
+			
+			<form th:action="@{/staffMenu}" method="get">
+				<input type="submit" value="メニューに戻る">
+			</form>
+			<hr>
+			
+			<div class="searchCategory">
+				<form th:action="@{/staffCategoryList/searchSubcategory}" th:object="${categoryForm}" method="post">
+					<select name="categoryId" id="categoryDropdown">
+						<option value="選択してください" th:selected="${selectedCategoryId == null}">選択してください</option>
+						<option value="全件" th:selected="${selectedCategoryId == '全件'}">全件</option>
+						<option th:each="category : ${categoryList}" th:value="${category.categoryId}"
+								th:text="${category.categoryName}"
+								th:selected="${selectedCategoryId != null and selectedCategoryId == category.categoryId}">
+						</option>
+					</select>
+					<input type="submit" value="検索">
+				</form>
+				<hr>
+			</div>
+			
+			<div class="result" th:if="${selectedCategoryId != null and selectedCategoryId != '選択してください'}">
+				<table>
+					<tr>
+						<th class="categoryId">大分類コード</th>
+						<th class="categoryName">大分類名</th>
+						<th class="cValidFlag"></th>
+						<th class="subcategoryId">中分類コード</th>
+						<th class="subcategoryName">中分類名</th>
+						<th class="sValidFlag"></th>
+					</tr>
+					<tr th:if="${subcategoryList != null}" th:each="categories : ${subcategoryList}">
+						<td>
+							<p th:text="${categories.categoryId ?: ' '}"></p>
+						</td>
+						<td>
+							<a th:href="@{'/staffCategoryDetail'(categoryId=${categories.categoryId})}" th:if="${not #strings.isEmpty(categories.categoryName)}" ><p th:text="${categories.categoryName}"></p></a>
+						</td>
+						<td>
+							<p th:text="${categories.cValidFlag ?: ' '}"></p>
+						</td>
+						<td>
+							<p th:text="${categories.subcategoryId}"></p>
+						</td>
+						<td>
+							<a th:href="@{'/staffSubcategoryDetail'(subcategoryName=${categories.subcategoryName})}"
+								th:text="${categories.subcategoryName}"></a>
+						</td>
+						<td>
+							<p th:text="${categories.sValidFlag ?: ' '}"></p>
+						</td>
+					</tr>
+				</table>			
+			</div>
+		</main>
+		<footer></footer>
+	</div>
+</body>
+</html>

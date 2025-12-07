@@ -1,0 +1,121 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　　：<<purchaseCommit>>																				
+ * 概要　　　　　　：商品購入確定画面					
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/10>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>商品購入確定</title>
+  <link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+  <link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+  <link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+  <div id="wrapper">
+    <header th:insert="~{user/header :: header_area}"></header>
+    <main>
+      <h1>商品購入確定</h1>
+
+      <div class="message-area" th:if="${message}" >
+        <p th:text="${message}" style="color: red;"></p>
+      </div>
+
+      <!-- カートに戻るボタン -->
+      <button type="button" onclick="location.href='/cart'">カートに戻る</button>
+
+      <!-- フォームエリア -->
+      <form th:action="@{/purchaseCommit}" th:object="${purchaseWrapperForm}" method="post">
+        <table>
+          <span style="color: red;">※支払方法は会員情報管理画面から変更して下さい</span>
+          <!-- 支払方法 -->
+<tr>
+  <td>支払方法</td>
+  <th:block th:switch="*{memberForm.memberPayment}">
+    <td th:case="1">クレジットカード</td>
+    <td th:case="9">現金</td>
+    <td th:case="*">未設定</td>
+  </th:block>
+  <input type="hidden" th:field="*{memberForm.memberPayment}" />
+</tr>
+
+<!-- クレジットカード項目（支払方法がカードのとき） -->
+<th:block th:if="*{memberForm.memberPayment == '1'}">
+
+  <!-- カード種類 -->
+  <tr>
+    <td>クレジットカード種類</td>
+    <th:block th:switch="*{memberForm.creditType}">
+      <td th:case="1">VISA</td>
+      <td th:case="2">UC</td>
+      <td th:case="3">Master</td>
+      <td th:case="4">JCB</td>
+      <td th:case="5">AMEX</td>
+      <td th:case="9">その他</td>
+      <td th:case="*">未設定</td>
+    </th:block>
+    <input type="hidden" th:field="*{memberForm.creditType}" />
+  </tr>
+
+  <!-- カード番号 -->
+  <tr>
+    <td><label>クレジットカード番号</label></td>
+    <td>
+   <!--   <p th:text="*{memberForm.creditNumber}"></p>-->
+      <p th:if="${purchaseWrapperForm?.memberForm?.creditNumber != null}"
+   th:text="${'**** **** **** ' + purchaseWrapperForm.memberForm.creditNumber.substring(purchaseWrapperForm.memberForm.creditNumber.length() - 4)}"></p>
+      <input type="hidden" th:field="*{memberForm.creditNumber}" />
+    </td>
+  </tr>
+
+  <!-- 名義 -->
+  <tr>
+    <td>クレジットカード名義</td>
+    <td>
+      <span th:text="*{memberForm.creditName}"></span>
+      <input type="hidden" th:field="*{memberForm.creditName}" />
+    </td>
+  </tr>
+
+  <!-- セキュリティ番号（入力） -->
+  <tr>
+    <td>セキュリティー番号</td>
+    <td>
+      <input type="password" th:field="*{memberForm.creditSecurityNumber}" />
+    </td>
+  </tr>
+
+</th:block>
+
+<!-- 発送方法 -->
+<tr>
+  <td>発送方法</td>
+  <td>
+    <input type="radio" th:field="*{productSendForm.designation}" value="1" /> 通常発送
+    <input type="radio" th:field="*{productSendForm.designation}" value="2" /> 期日指定発送
+    <span style="color: red;">※通常発送は4日後の発送になります</span>
+  </td>
+</tr>
+
+<!-- 希望着日 -->
+<tr>
+  <td>希望着日</td>
+  <td>
+    <input type="date" th:field="*{productSendForm.sendScheduleDay}" />
+  </td>
+</tr>
+
+        </table>
+        <button type="submit">購入確定</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<cart>>																				
+ * 概要　　　　　　：カート画面を表示																			
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025年6月10日>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>カート詳細</title>
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/cart.css}" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<div id="wrapper">
+		<header th:insert="~{user/header :: header_area}"></header>
+
+		<main>
+			<h1>カート詳細</h1>
+			<div id="form-area">
+			
+			<th:block class="error" th:if="${cartFormList == null}">
+			 	<p class="error" th:if="${message1 != null}" th:text="${message1}">
+				<p class="error" th:if="${message2 != null}" th:text="${message2}">
+			</th:block>
+
+			<th:block th:if="${cartFormList != null}">
+				<p class="error" th:if="${message != null}" th:text="${message}"></p>
+			</th:block>
+
+			<form th:action="@{/top}" method="get">
+				<input class="button" type="submit" value="トップ画面に戻る">
+			</form>
+			<div th:if="${cartFormList != null}">
+				<table>
+
+					<th:block th:each="cart : ${cartFormList}">
+
+						<tr>
+							<form th:action="@{/cart/remove}" method="post">
+								<td><img th:src="@{'/image/item/' + ${cart.productImage}}" th:alt="${cart.productName}" width="100"
+										height="100">
+								</td>
+								<td>
+									<a th:href="@{'/productDetail'(productId=${cart.productId})}" th:text="${cart.productName}"></a><br>
+									<div th:if="${cart.productDiscountPrice == '0'}">
+										<span th:text="' ' + ${cart.productPrice}"></span>円
+									</div>
+									<div th:unless="${cart.productDiscountPrice == '0'}">
+										<span class="price" th:text="${cart.productPrice}"></span>
+										<span class="discountPrice"
+											th:text="${cart.productDiscountPrice} + '円'"></span>
+									</div>
+								</td>
+								<td>
+									<select th:attr="data-product-id=${cart.productId}">
+										
+										<option th:each="i : ${#numbers.sequence(1, 10)}"
+									        th:value="${i}"
+									        th:text="${i}"
+									        th:selected="${i.toString() == cart.productQuantity}">
+										</option>
+										
+										<!--<option value="${cart.productQuantity}" selected="selected"></option>
+										<option value="1">1</option>
+										<option value="2">2</option>
+										<option value="3">3</option>
+										<option value="4">4</option>
+										<option value="5">5</option>
+										<option value="6">6</option>
+										<option value="7">7</option>
+										<option value="8">8</option>
+										<option value="9">9</option>
+										<option value="10">10</option>-->
+									</select>&nbsp;個
+								</td>
+								<td>
+									<input type="hidden" th:value="${cart.productId}" name="productId">
+									<input class="remove-button" type="submit" value="カートから削除する">
+								</td>
+							</form>
+						</tr>
+
+					</th:block>
+				</table>
+			</div>
+			<div th:if="${cartFormList != null}">
+				<div th:if="${!cartFormList.isEmpty}">
+					<form id="purchaseForm" th:action="@{/cart}" method="post">
+						<input class="button" type="submit" value="購入">
+					</form>
+
+					<script>
+						document.getElementById("purchaseForm").addEventListener("submit", function (e) {
+							// フォームを取得
+							const form = e.target;
+
+							// すべてのセレクト要素を取得
+							const selects = document.querySelectorAll("select[data-product-id]");
+
+							selects.forEach(select => {
+								const productId = select.getAttribute("data-product-id");
+								const quantity = select.value;
+
+								// productIdを追加
+								const pidInput = document.createElement("input");
+								pidInput.type = "hidden";
+								pidInput.name = "productIds";
+								pidInput.value = productId;
+								form.appendChild(pidInput);
+
+								// quantityを追加
+								const qtyInput = document.createElement("input");
+								qtyInput.type = "hidden";
+								qtyInput.name = "productQuantity";
+								qtyInput.value = quantity;
+								form.appendChild(qtyInput);
+							});
+						});
+					</script>
+
+				</div>
+			</div>
+		</main>
+	</div>
+</body>
+
+</html>

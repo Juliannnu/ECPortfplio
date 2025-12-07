@@ -1,0 +1,51 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffLogin.html>>																				
+ * 概要　　　　　　：スタッフ用ログイン画面																		
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/16>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>管理者用ログイン画面</title>
+    <link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<div id="wrapper">
+	<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用ログイン</h1>
+			<div id="form-area">
+				<div class="message" th:if="${loginError != null and !#strings.isEmpty(loginError)}">
+					<p th:text="${loginError}"></p>
+				</div>
+
+				  <form th:action="@{/staffLogin}" th:object="${staffForm}" method="post">
+				    <table>
+				      <tr>
+				        <td>社員ID</td>
+				        <td><input type="text" th:field="*{staffId}" placeholder="社員ID"></td>
+				        <td><div th:if="${#fields.hasErrors('staffId')}" th:errors="*{staffId}"></div></td>
+				      </tr>
+				      <tr>
+				        <td>パスワード</td>
+				        <td><input type="password" th:field="*{staffPassword}"></td>
+				        <td><div th:if="${#fields.hasErrors('staffPassword')}" th:errors="*{staffPassword}"></div></td>
+				      </tr>
+				    </table>
+				      <input type="submit" value="ログイン">
+				  </form>
+				</div>
+	</div>
+	
+</body>
+</html>

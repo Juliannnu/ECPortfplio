@@ -1,0 +1,53 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffList>>																				
+ * 概要　　　　　　：新規スタッフ登録画面
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>社員一覧（管理者）</title>
+  <link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+  <link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="wrapper">
+	<header th:insert="~{staff/staffHeader :: header_area}"></header>
+	<main>
+		
+  		<h1>社員一覧</h1>
+  		<div id="form-area">
+		  <button type="button" onclick="location.href='/staffMenu'">メニューに戻る</button>
+  <table>
+      <tr>
+        <th>社員ID</th>
+        <th>社員名</th>
+        <th>権限</th>
+        <th>ステータス</th>
+      </tr>
+      <tr th:each="staff : ${staffList}">
+        <td th:text="${staff.staffId}">0000</td>
+        <td><a th:href="@{/staffListDetail(staffId=${staff.staffId})}"th:text="${staff.staffName}">社員名</a></td>
+        <td th:switch="${staff.staffAuthorityFlag}">
+				    <span th:case="'0'">社員</span>
+				    <span th:case="'1'">契約</span>
+				    <span th:case="'2'">委託</span>
+				    <span th:case="'5'">アルバイト</span>
+				    <span th:case="'9'">その他</span>
+				    <span th:case="*">不明</span>
+		</td>
+        <td th:text="${staff.validFlag == '0' ? '' : '無効'}" th:classappend="${staff.validFlag == '0'} ? '' : 'inactive'">有効</td>
+      </tr>
+  </table>
+		</div>
+	</main>
+</body>
+</html>

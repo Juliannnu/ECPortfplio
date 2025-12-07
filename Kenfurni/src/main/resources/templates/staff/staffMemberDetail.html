@@ -1,0 +1,119 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffMemberDetail.html>>																				
+ * 概要　　　　　　：スタッフ用ログイン画面の表示																			
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/19>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>会員詳細画面</title>
+		<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<div id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用会員詳細画面</h1>
+			<div id="form-area">
+			<div th:if="${message != null and !#strings.isEmpty(message)}"><p th:text="${message}"></p></div>
+					<form th:action="@{/staffMemberList}" method="get">
+						<input type="submit" value="会員一覧に戻る">
+					</form>
+					<form th:action="@{/staffMenu}" method="get">
+						<input type="submit" value="メニューに戻る">
+					</form>
+				<form th:action="@{/staffMemberDetail}" th:object="${memberForm}" method="post">
+					<table>
+						<tr>
+						<td><label for="memberId">会員ID</label></td>
+						<td><span th:text="${memberForm.memberId}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberName">名前</label></td>
+						<td><span th:text="${memberForm.memberName}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberKana">名前（カナ）</label></td>
+						<td><span th:text="${memberForm.memberKana}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberMail">メールアドレス</label></td>
+						<td><span th:text="${memberForm.memberMail}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberPost">郵便番号</label></td>
+						<td><span th:text="${memberForm.memberPost}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberAddress">住所</label></td>
+						<td><span th:text="${memberForm.memberAddress}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberPhone">電話番号</label></td>
+						<td><span th:text="${memberForm.memberPhone}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberBirthday">生年月日</label></td>
+						<td><span th:text="${memberForm.memberBirthday}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberPayment">支払方法</label></td>
+						<td><span th:text="${memberForm.memberPayment}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="creditType">クレジットカード種類</label></td>
+						<td><span th:text="${memberForm.creditType}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="creditNumber">クレジットカード番号</label></td>
+						<td><span th:text="${memberForm.creditNumber}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="creditName">クレジットカードサイン名</label></td>
+						<td><span th:text="${memberForm.creditName}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="creditSecurityNumber">セキュリティー番号</label></td>
+						<td><span th:text="${memberForm.creditSecurityNumber}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberPassword">パスワード</label></td>
+						<td><span th:text="${memberForm.memberPassword}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="memberPoint">ポイント</label></td>
+						<td><span th:text="${memberForm.memberPoint}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="signupDay">入会年月日</label></td>
+						<td><span th:text="${memberForm.signupDay}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="withdrawalDay">退会年月日</label></td>
+						<span th:text="${memberForm.withdrawalDay}"></span></td>
+						</tr>
+						<tr>
+						<td><label for="comment">コメント</label></td>
+						<td><textarea id="comment" name="comment" th:field="*{comment}" rows="4" cols="40"></textarea></td>
+						</table>
+						<input type="hidden" th:field="*{memberId}">
+						<input type="submit" value="更新" class="btn" name="action">
+						<input type="submit" value="クリア" class="btn" name="action">
+				</form>
+			</div>
+		</main>
+	</div>
+</body>
+
+</html>

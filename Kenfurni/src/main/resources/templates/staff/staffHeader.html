@@ -1,0 +1,56 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffHeader.html>>																				
+ * 概要　　　　　　：スタッフ画面で使用するヘッダー																				
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/19>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+
+<!-- フラグメント：header_area -->
+<div th:fragment="header_area">
+	  <div class="header">
+		    <!-- ロゴ -->
+		    <div class="header-left">
+		   	   <a th:href="@{/staffMenu}">
+		       <img th:src="@{/image/logo_SS_forStaff.png}" alt="KENロゴ" class="logo">
+		     	</a>
+			<!-- タイトル -->
+			<h1>スタッフ用システム</h1>
+			</div>
+			<!-- ログインしている場合は下記を表示 -->
+			<div class="header-right" th:if="${staffLoginSession!=null}">
+			    <!-- ユーザー名 -->
+			    <div th:text="${staffLoginSession.staffName}">ユーザー名</div>
+			
+			    <!-- 権限名 -->
+				<span th:switch="${staffLoginSession.staffAuthorityFlag}">
+				    <span th:case="'0'">社員</span>
+				    <span th:case="'1'">契約</span>
+				    <span th:case="'2'">委託</span>
+				    <span th:case="'5'">アルバイト</span>
+				    <span th:case="'9'">その他</span>
+				    <span th:case="*">不明</span>
+				</span>
+			    <!-- ログアウト -->
+			    <div class="header-item">
+			      <form th:action="@{/staffLogout}" method="get">
+			        <button class="logout-button">ログアウト</button>
+			      </form>
+			    </div>
+			 </div>
+	  </div>
+</div>
+
+</body>
+</html>

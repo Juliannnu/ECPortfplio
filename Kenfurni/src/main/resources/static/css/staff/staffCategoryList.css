@@ -1,0 +1,55 @@
+/* 
+	SpringBoot講座スタイルシート
+	SpringSampleプロジェクト以降共通
+*/
+
+@charset "UTF-8";
+
+/* ----- body設定 ----- */
+body {
+	font-family: Arial, sans-serif;
+}
+
+/* ----- 画面サイズ ----- */
+#wrapper {
+	margin: 0px auto;
+	width: 1200px;
+	margin-top: 10px;
+	padding: 0;
+}
+
+/* ----- main領域 ----- */
+main {
+	margin: 10px 0px;
+}
+
+.result table {
+	width:100%
+}
+.result tr {
+	border:1px solid gray;
+}
+.result td {
+	border:1px solid gray;
+}
+.categoryId{
+	width:10%;
+}
+.categoryName{
+	width:30%;
+}
+.cValidFlag{
+	width:10%;
+}
+.subcategoryId{
+	width:10%;
+}
+.subcategoryName{
+	width:30%;
+}
+.sValidFlag{
+	width:10%;
+}
+.errors{
+	color : red;
+}

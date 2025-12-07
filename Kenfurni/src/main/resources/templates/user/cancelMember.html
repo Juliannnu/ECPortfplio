@@ -1,0 +1,43 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<cancelMember>>																			
+ * 概要　　　　　　：退会済み会員	画面																		
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/16>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>退会完了画面</title>
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+
+</head>
+
+<body>
+	<div id="wrapper">
+		<header th:insert="~{user/header :: header_area}"></header>
+		<main>
+			<div>
+				<h1>会員情報更新</h1>
+			</div>
+			<div id="form-area">
+    			<p th:text="${message}"></p>
+				<form th:action="@{/top}" method="get">
+				<button type="submit" formaction="/top">トップ画面に戻る</button>
+
+			</form>
+			</div>
+		</main>
+	</div>
+</body>
+
+</html>

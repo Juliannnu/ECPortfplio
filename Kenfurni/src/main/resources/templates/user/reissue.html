@@ -1,0 +1,86 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<reissue.html>>																				
+ * 概要　　　　　　：パスワード再発行画面を表示																				
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/10>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<div id="wrapper">
+
+		<header th:insert="~{user/header :: header_area}"></header>
+
+		<main>
+			<h1>パスワード再発行</h1>
+			<div id="form-area">
+
+				<div class="form-row"></div>
+				<div class="form-row">
+					<form th:action="@{/login}" method="get">
+						<input type="submit" value="前画面に戻る" class="btn">
+					</form>
+					<th:block th:each="error : ${#fields.detailedErrors()}">
+						<span th:text="${error.message}" class="errors"></span>
+						<br>
+					</th:block>
+				</div>
+
+				<div id="form-area">
+					<a th:if="${reissueSuccess}"
+						class="success-message">パスワードの再発行が完了しました。[前画面に戻る]ボタンを押して新しいパスワードでログインしなおしてください。</a>
+					<a th:if="${reissueSuccess == null}" class="info-message">新しいパスワードを入力してください。</a>
+				</div>
+				<form th:action="@{/reissue}" th:object="${reissueForm}" method="post">
+					<div class="form-row">
+						<label for="reissueForm.loginId" class="disp-block">ユーザー名</label>
+						<input th:field="*{loginId}" size="50" placeholder="会員IDもしくはメールアドレス"> <span
+							th:if="${#fields.hasErrors('loginId')}" th:errors="*{loginId}" class="errors"></span>
+					</div>
+					
+					<div class="form-row">
+						<label for="reissueForm.memberPhone" class="disp-block">電話番号</label>
+						<input th:field="*{memberPhone}" size="50" placeholder="電話番号をハイフンなしで入力してください。"> <span
+							th:if="${#fields.hasErrors('memberPhone')}" th:errors="*{memberPhone}" class="errors"></span>
+					</div>
+
+					<div class="form-row">
+						<label for="reissue.password" class="disp-block">パスワード</label> <input type="password"
+							th:field="*{password}" size="50" placeholder="10文字以上で入力してください。"> <span
+							th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="errors"></span>
+					</div>
+
+					<div class="form-row">
+						<label for="reissue.confirmPassword" class="disp-block">確認パスワード</label>
+						<input type="password" th:field="*{confirmPassword}" size="50"
+							placeholder="もう一度パスワードを入力してください。"> <span th:if="${#fields.hasErrors('passwordValid')}"
+							th:errors="*{passwordValid}" class="errors"></span>
+					</div>
+
+					<div class="form-row">
+						<input type="submit" value="再発行" class="btn">
+					</div>
+				</form>
+				<div class="form-row">
+					<span th:text="${errorMessage}" class="errors"></span>
+				</div>
+			</div>
+		</main>
+	</div>
+</body>
+
+</html>

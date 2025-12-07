@@ -1,0 +1,62 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffCategoryRegist>>																				
+ * 概要　　　　　　：大分類登録画面
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<瀬浪ゆりあ>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<title>大分類登録</title>
+		<link th:href="@{/css/staff/staffCategoryList.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+	</head>
+<body>
+	<div id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用大分類登録</h1>
+			<div class="message-area" th:if="${message != null and !#strings.isEmpty(message)}">
+				<p th:text="${message}"></p>
+			</div>
+			
+			<form th:action="@{/staffMenu}" method="get">
+				<input type="submit" value="メニューに戻る">
+			</form>
+			<hr>
+			
+			<form th:action="@{/staffCategoryRegist}" th:object="${categoryForm}" method="post">
+				<div>
+					<p th:if="${#fields.hasErrors('categoryName')}" th:errors="*{categoryName}" class="errors"> </p>
+					<span>大分類名</span>
+					<input type="text" th:field="*{categoryName}">
+					<input type="submit" value="登録"> 
+				</div>
+			</form>
+			<h3>登録済の大分類リスト</h3>
+			<table>
+				<tr>
+					<th class="categoryId">大分類コード</th>
+					<th class="categoryName">大分類名</th>
+					<th class="validFlag"></th>
+				</tr>
+				<tr th:if="${categoryList != null}" th:each="categories : ${categoryList}">
+					<td><p th:text="${categories.categoryId}"></p></td>
+					<td><p th:text="${categories.categoryName}"></p></td>
+					<td><p th:text="${categories.validFlag == '0' ? '有効' : '無効'}"></p></td>
+				</tr>
+			</table>
+			
+		</main>
+		<footer></footer>
+	</div>
+</body>
+</html>

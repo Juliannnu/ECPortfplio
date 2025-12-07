@@ -1,0 +1,7 @@
+use kenfurni_database;
+
+ALTER TABLE m_category 
+MODIFY category_id INT(2) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT;
+ALTER TABLE m_category AUTO_INCREMENT = 6;
+
+COMMIT;

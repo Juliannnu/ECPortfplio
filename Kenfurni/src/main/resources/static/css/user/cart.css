@@ -1,0 +1,48 @@
+/* 
+	cart.htmスタイルシート	
+*/
+
+@charset "UTF-8";
+
+
+/* ----- .button設定 ----- */
+.button {
+	background-color: #007d7b;
+	color: white;
+	border: none;
+	padding: 5px 12px;
+	font-size: 13px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+/* ----- .remove-button設定 ----- */
+.remove-button {
+	background-color: #ffa500;
+	color: black;
+	border: none;
+	padding: 5px 12px;
+	font-size: 13px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+/* ----- .pricey設定 ----- */
+.price {
+	font-size: 0.9em;
+	color: #888888;
+	text-decoration: line-through;
+	text-decoration-thickness: 1px;
+	text-decoration-color: #888888;
+}
+
+/* ----- .discountPrice設定 ----- */
+.discountPrice {
+	color: red;
+}
+
+/* ----- .error設定 ----- */
+.error {
+	color: red;
+	font-size: 16px;
+}

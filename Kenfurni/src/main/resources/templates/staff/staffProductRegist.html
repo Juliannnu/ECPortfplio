@@ -1,0 +1,197 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffProductRegist>>																				
+ * 概要　　　　　　：商品登録
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/25>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>スタッフ用商品登録</title>
+	<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<p id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+
+	<main>
+		<h1>スタッフ用商品登録</h1>
+		<div id="form-area">
+
+		<form th:action="@{/staffMenu}" method="get">
+			<input class="button" type="submit" name="staffMenu" value="メニュー画面"><br>
+		</form>
+		<hr>
+		<span th:if="${message}" th:text="${message}" class="errors"></span>
+		<table border="1">
+			<form th:action="@{/staffProductRegist/category}" method="post">
+				<tr>
+					<td>大分類</td>
+					<td>
+						<select name="categoryId" id="categoryDropdown">
+							<option value="" th:selected="${selectedCategoryId == null}">カテゴリー（大分類）を選択してください</option>
+							<option th:each="category : ${categoryList}" th:value="${category.categoryId}"
+								th:text="${category.categoryName}"
+								th:selected="${selectedCategoryId != null and selectedCategoryId == category.categoryId}">
+							</option>
+						</select>
+						<span>
+							<span th:if="${categoryError}" th:text="${categoryError}" class="errors"></span>
+							<input type="submit" value="選択">
+						</span>
+					</td>
+				</tr>
+				<tr>
+					
+				</tr>
+			</form>
+			<form th:action="@{/staffProductRegist/commit}" th:object="${productForm}" method="post">
+				<tr>
+					<td>中分類</td>
+					<td>
+						<input type="hidden" name="categoryId" th:value="${selectedCategoryId}">
+						<select name="subcategoryId" id="subcategoryDropdown">
+							<option value="">サブカテゴリー（中分類）を選択してください</option>
+							<option th:each="subcategory : ${subcategoryList}" th:value="${subcategory.subcategoryId}"
+								th:text="${subcategory.subcategoryName}"
+								th:selected="${selectedSubcategoryId != null and selectedSubcategoryId == subcategory.subcategoryId}">
+							</option>
+						</select>
+						<span th:if="${subcategoryError}" th:text="${subcategoryError}" class="errors"></span>
+					</td>
+				</tr>
+				<tr>
+					<td>商品名</td>
+					<td>
+						<input type="text" th:field="*{productName}" value="" size="25">
+						<span th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}" class="errors">
+						</span>
+					</td>
+				</tr>
+
+
+				<tr>
+					<td>通常価格</td>
+					<td>
+						<input type="text" th:field="*{productPrice}" size="10"><span>円</span>
+						<span th:if="${#fields.hasErrors('productPrice')}" th:errors="*{productPrice}" class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>割引価格</td>
+					<td>
+						<input type="text" th:field="*{productDiscountPrice}" size="10"><span>円 ※割引後の金額</span>
+						<span th:if="${#fields.hasErrors('productDiscountPrice')}" th:errors="*{productDiscountPrice}"
+							class="errors"></span>
+						<span th:if="${productDiscountPriceError}" th:text="${productDiscountPriceError}" class="errors"></span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>画像ファイル名</td>
+					<td>
+						<input type="text" th:field="*{productImage}" size="25">
+						<span th:if="${#fields.hasErrors('productImage')}" th:errors="*{productImage}" class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>サイズ</td>
+					<td>
+						<input type="text" th:field="*{productSize}" size="50">
+						<span th:if="${#fields.hasErrors('productSize')}" th:errors="*{productSize}" class="errors">
+					</td>
+				</tr>
+
+				<tr>
+					<td>色</td>
+					<td>
+						<input type="text" th:field="*{productColor}" size="25">
+						<span th:if="${#fields.hasErrors('productColor')}" th:errors="*{productColor}" class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>素材</td>
+					<td>
+						<input type="text" th:field="*{productMaterial}" size="25">
+						<span th:if="${#fields.hasErrors('productMaterial')}" th:errors="*{productMaterial}"
+							class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>重量</td>
+					<td>
+						<input type="text" th:field="*{productWeight}" size="25">
+						<span th:if="${#fields.hasErrors('productWeight')}" th:errors="*{productWeight}" class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>梱包サイズ</td>
+					<td>
+						<input type="text" th:field="*{productPackingsize}" size="50"> <span
+							th:if="${#fields.hasErrors('productPackingsize')}" th:errors="*{productPackingsize}"
+							class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>製造国</td>
+					<td>
+						<input type="text" th:field="*{productManufacture}" size="25"> <span
+							th:if="${#fields.hasErrors('productManufacture')}" th:errors="*{productManufacture}"
+							class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>販売開始年月日</td>
+					<td>
+						<input type="date" th:field="*{productSaleStartday}" size="25" placeholder="yyyymmdd形式"> <span
+							th:if="${#fields.hasErrors('productSaleStartday')}" th:errors="*{productSaleStartday}"
+							class="errors">
+						</span>
+					</td>
+				</tr>
+
+				<tr>
+					<td>コメント</td>
+					<td>
+						<input type="text" th:field="*{comment}" size="50"> <span th:if="${#fields.hasErrors('comment')}"
+							th:errors="*{comment}" class="errors">
+						</span>
+					</td>
+				</tr>
+				<p th:if="${selectedCategoryId != null}">
+					<input type="submit" value="登録" class="btn">
+				</p>
+			</form>
+		</table>
+	</div>
+	</main>
+	</p>
+	</div>
+</body>
+
+</html>

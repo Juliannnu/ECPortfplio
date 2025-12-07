@@ -1,0 +1,201 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<memberRegist>>																				
+ * 概要　　　　　　：会員登録画面																				
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/11>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>会員登録画面</title>
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" th:href="@{/css/user/header.css}" />
+	<link rel="stylesheet" th:href="@{/css/user/memberRegist.css}" />
+</head>
+
+<body>
+	<header th:insert="~{user/header :: header_area}"></header>
+	<div id="wrapper">
+		<main>
+			<h1>会員登録</h1>
+			<div id="form-area">
+			<form th:action="@{/top}" method="get">
+				<input type="submit" value="トップ画面に戻る" class="btn">
+			</form>
+
+			<th:block th:each="error : ${#fields.detailedErrors()}">
+				<span th:text="${error.message}" class="errors"></span>
+				<br>
+			</th:block>
+	</div>
+	<div id="form-area">
+		<form th:action="@{/memberRegist}" th:object="${memberForm}" method="post">
+
+			<div class="form-row">
+				<div class="title">
+					<label for="memberName">名前</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberName}" value="" size="25" placeholder="名前を入力してください。" class="textbox" >
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberName')}" th:errors="*{memberName}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="memberKana">名前（カナ）</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberKana}" value="" size="25" placeholder="フリガナを入力してください。" class="textbox"> 
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberKana')}" th:errors="*{memberKana}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="memberMail">メールアドレス</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberMail}" size="25" placeholder="メールアドレスを入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberMail')}" th:errors="*{memberMail}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="zip">郵便番号</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberPost}" size="8" placeholder="郵便番号をハイフンなしで入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberPost')}" th:errors="*{memberPost}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="memberAddress">住所</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberAddress}" size="50" placeholder="住所を入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberAddress')}" th:errors="*{memberAddress}"></span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="phone">電話番号</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberPhone}" size="15" placeholder="電話番号をハイフンなしで入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberPhone')}" th:errors="*{memberPhone}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="memberBirthday">生年月日</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberBirthday}" size="15" placeholder="生年月日をyyyymmdd形式で入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberBirthday')}" th:errors="*{memberBirthday}"></span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="memberPassword">パスワード</label>
+				</div>
+				<div class="content">
+					<input th:field="*{memberPassword}" size="15" placeholder="10文字以上で入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('memberPassword')}" th:errors="*{memberPassword}"></span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="confirmMemberPassword">確認パスワード</label>
+				</div>
+				<div class="content">
+					<input th:field="*{confirmMemberPassword}" size="15" placeholder="もう一度パスワードを入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('confirmMemberPassword')}" th:errors="*{confirmMemberPassword}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="memberPayment">支払方法</label>
+				</div>
+				<div class="content">
+					<label> <input type="radio" th:field="*{memberPayment}" value="1">クレジット
+					</label> <label> <input type="radio" th:field="*{memberPayment}" value="9">現金
+					</label><span class="mRegistError" th:if="${#fields.hasErrors('memberPayment')}" th:errors="*{memberPayment}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="creditType">クレジットカード種類</label>
+				</div>
+				<div class="content">
+					<label> <input type="checkbox" th:field="*{creditType}" value="1">VISA
+					</label> <label> <input type="checkbox" th:field="*{creditType}" value="2">UC
+					</label> <label> <input type="checkbox" th:field="*{creditType}" value="3">Master
+					</label> <label> <input type="checkbox" th:field="*{creditType}" value="4">JCB
+					</label> <label> <input type="checkbox" th:field="*{creditType}" value="5">AMERICAN EXPRESS
+					</label> <label> <input type="checkbox" th:field="*{creditType}" value="6">その他
+					</label>
+					<span class="mRegistError" th:if="${#fields.hasErrors('creditType')}" th:errors="*{creditType}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="creditNumber">クレジットカード番号</label>
+				</div>
+				<div class="content">
+					<input th:field="*{creditNumber}" size="15" placeholder="半角数値で入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('creditNumber')}" th:errors="*{creditNumber}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="creditName">クレジットカードサイン名</label>
+				</div>
+				<div class="content">
+					<input th:field="*{creditName}" size="15" placeholder="カードに表示されている名前を入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('creditName')}" th:errors="*{creditName}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<div class="title">
+					<label for="creditSecurityNumber">セキュリティー番号</label>
+				</div>
+				<div class="content">
+					<input th:field="*{creditSecurityNumber}" size="15" placeholder="カード裏面のセキュリティー番号を入力してください。" class="textbox">
+					<span class="mRegistError" th:if="${#fields.hasErrors('creditSecurityNumber')}" th:errors="*{creditSecurityNumber}"> </span>
+				</div>
+			</div>
+
+			<div class="form-row">
+				<input type="submit" value="登録" class="btn">
+			</div>
+
+		</form>
+	</div>
+		</main>
+	</div>
+	<script  th:src="@{/javascript/user/memberModify.js}"></script>
+</body>
+
+</html>

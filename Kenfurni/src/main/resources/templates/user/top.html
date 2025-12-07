@@ -1,0 +1,125 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<top>>																				
+ * 概要　　　　　　：処理概要を記述																				
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/10>> 
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>トップ画面</title>
+
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+</head>
+
+<body>
+	<div id="wrapper">
+		<header th:insert="~{user/header :: header_area}"></header>
+		<main>
+			<div class="newArrival">
+				<h3>主な次月販売の新商品</h3>
+			
+				<div class="swiper mySwiper">
+					<div class="swiper-wrapper">
+						<th:block th:each="product : ${nextMonthProducts}">
+							<div class="swiper-slide">
+								<img th:src="@{'/image/item/' + ${product.productImage}}" alt="${product.productName}"/>
+								<p th:text="${product.productName}"></p>
+							</div>
+						</th:block>
+					</div>
+			
+					<!-- ドット・矢印 -->
+					<div class="swiper-pagination"></div>
+					<div class="swiper-button-prev"></div>
+					<div class="swiper-button-next"></div>
+				</div>
+			</div>
+			<!-- Swiperのスタイルと本体 -->
+			<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+			<hr>
+			<div>
+				<form th:action="@{/top/searchByProductName}" th:object="${topForm}" method="post">
+					<input name="inputProductName" th:value="${inputProductName}" size="50" placeholder="すべてのカテゴリから検索">
+					<input type="submit" value="検索" class="button">
+				</form>
+			</div>
+			<div>
+				<form th:action="@{/top/searchByCategory}" th:object="${topForm}" method="post">
+					<div class="categorySelections">
+						<select name="categoryId" id="categoryDropdown">
+							<option value="選択してください" th:selected="${selectedCategoryId == null}">選択してください</option>
+							<option th:each="category : ${categoryList}" th:value="${category.categoryId}"
+								th:text="${category.categoryName}"
+								th:selected="${selectedCategoryId != null and selectedCategoryId == category.categoryId}">
+							</option>
+						</select>
+						<select name="subcategoryId" class="sabcategory" id="subcategoryDropdown"
+							data-selected-id="${selectedSubcategoryId}" th:attr="data-selected-id=${selectedSubcategoryId}">
+						</select>
+						<input type="submit" value="カテゴリを指定して検索" class="button">
+					</div>
+				</form>
+			</div>
+
+			<div class="message-area" th:if="${message != null and !#strings.isEmpty(message)}">
+				<p th:text="${message}"></p>
+			</div>
+
+			<div th:if="${productList!=null}">
+				<hr>
+				<table>
+					<th:block th:each="product : ${productList}">
+						<tr>
+							<form th:action="@{/top/addItemToCart}" th:object="${topForm}" method="post">
+								<td class="itemImage"><img th:src="@{'/image/item/' + ${product.productImage}}"
+										alt="${product.productName}">
+								</td>
+								<td class="itemDetail">
+									<a th:href="@{'/productDetail'(productId=${product.productId})}" th:text="${product.productName}"></a><br>
+									<div th:if="${product.productDiscountPrice == '0'}">
+										<span th:text="' ' + ${product.productPrice}"></span>円
+									</div>
+									<div th:unless="${product.productDiscountPrice == '0'}">
+										<span class="price" th:text="${product.productPrice}"></span>
+										<span class="discountPrice"
+											th:text="${product.productDiscountPrice} + '円'"></span>
+									</div>
+								</td>
+								<td class="addCart">
+									<input type="hidden" name="productId" th:value="${product.productId}">
+									<input type="hidden" name="productName" th:value="${product.productName}">
+									<input type="hidden" name="productImage" th:value="${product.productImage}">
+									<input type="hidden" name="productPrice" th:value="${product.productPrice}">
+									<input type="hidden" name="productDiscountPrice" th:value="${product.productDiscountPrice}">
+									<input type="hidden" name="selectedCategoryId" th:value="${selectedCategoryId}">
+									<input type="hidden" name="selectedSubcategoryId" th:value="${selectedSubcategoryId}">
+									<input type="hidden" name="inputProductName" th:value="${inputProductName}">
+									<input type="submit" value="カートに追加" class="button">
+								</td>
+							</form>
+						</tr>
+					</th:block>
+				</table>
+			</div>
+		</main>
+	</div>
+	<script src="/javascript/user/swiper-init.js"></script>
+	<script src="/javascript/user/top.js"></script>
+</body>
+
+</html>

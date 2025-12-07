@@ -1,0 +1,43 @@
+<!--/*---------------------------------------------------------------------------	
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<ファイル名>>																				
+ * 概要　　　　　　：処理概要を記述																				
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/10>>														
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>システムエラー</title>
+
+	<link th:href="@{/css/user/top.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/user/header.css}" rel="stylesheet" type="text/css">
+
+</head>
+
+<body>
+	<div id="wrapper">
+		<header th:insert="~{user/header :: header_area}"></header>
+		<main>
+			<div>
+				<h1>システムエラー</h1>
+				<hr>
+			</div>
+			<div class="message-area" th:if="${message != null and !#strings.isEmpty(message)}">
+    			<p th:text="${message}"></p>
+  			</div>
+			<form th:action="@{/login}" method="get">
+				<input type="submit" value="ログイン画面へ">
+			</form>
+		</main>
+	</div>
+</body>
+
+</html>

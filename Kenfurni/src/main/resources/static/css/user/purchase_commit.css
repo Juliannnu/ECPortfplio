@@ -1,0 +1,66 @@
+.purchase-commit h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ccc;
+}
+
+.purchase-commit form {
+  width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  background-color: #fff;
+}
+
+.purchase-commit label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+.purchase-commit .radio-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.purchase-commit input[type="text"],
+.purchase-commit input[type="password"],
+.purchase-commit select,
+.purchase-commit input[type="date"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.purchase-commit .required {
+  color: red;
+  font-size: 0.9em;
+  margin-left: 5px;
+}
+
+.purchase-commit .button-area {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.purchase-commit .button-area button {
+  background-color: #007f6e;
+  color: white;
+  font-weight: bold;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.purchase-commit .button-area button:hover {
+  background-color: #006e5f;
+}

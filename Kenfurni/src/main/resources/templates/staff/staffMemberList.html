@@ -1,0 +1,76 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffMemberList>>																				
+ * 概要　　　　　　：スタッフ用会員一覧画面																			
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/18>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<title>会員一覧画面</title>
+		<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+		<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+	</head>
+<body>
+	<div id="wrapper">
+		<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+		<h1>スタッフ用会員一覧</h1>
+		<div id="form-area">
+		<form th:action="@{/staffMenu}" th:object="${memberForm}" method="get">
+				<input type="submit" value="メニューに戻る" class="btn"><hr>
+				
+			</form>
+			
+			<form th:action="@{/staffMemberList}" th:object="${memberForm}" method="post">
+			
+				<div class="form-row">
+						<label for="memberName">会員名検索</label>
+						<input th:field="*{memberName}" class="textbox">
+						<input type="submit" value="検索"  class="btn">
+					
+					<label> <input type="radio" th:field="*{validFlag}" value="0" checked>会員
+					</label> 
+					<label> <input type="radio" th:field="*{validFlag}" value="9">退会
+					</label>
+				</div>
+				
+				
+				<div id="result-area">
+				<div th:if="!${#lists.isEmpty(getMemberList)}">
+					<table>
+						<tr>
+							<th>会員ID</th>
+							<th>会員名</th>
+							<th>メールアドレス</th>
+							<th>電話番号</th>
+							<th>コメント</th>
+						</tr>
+							<th:block th:each="Member : ${getMemberList}">
+								<tr>
+									<td th:text="${Member.memberId }"></td>
+									<td> <a th:href="@{'/staffMemberDetail'(memberId=${Member.memberId})}" th:text="${Member.memberName}"></a><br>
+									</td>
+									<td th:text="${Member.memberMail}"></td>
+									<td th:text="${Member.memberPhone}"></td>
+									<td th:text="${Member.comment}"></td>
+								</tr>
+							</th:block>
+					</table>
+				</div>
+				</div>
+
+				</form>
+		
+		</main>
+		<footer></footer>
+	</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!--/*---------------------------------------------------------------------------																				
+ * 																				
+ *																				
+ * システム名　　　：kenfurni																				
+ * プログラム和名　：KEN Interior Shop																				
+ * プログラム名　　：<<staffProductDetail>>																				
+ * 概要　　　　　　：商品詳細・更新
+ *																				
+ * <変更履歴>																				
+ * 変更日・変更者　：<<2025/06/25>> <<>>																				
+ * 変更内容　　　　：初版作成																				
+---------------------------------------------------------------------------*/-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>スタッフ用商品情報更新</title>
+	<link th:href="@{/css/staff/staffCommon.css}" rel="stylesheet" type="text/css">
+	<link th:href="@{/css/staff/staffTable.css}" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<div id="wrapper">		
+			<header th:insert="~{staff/staffHeader :: header_area}"></header>
+		<main>
+			<h1>スタッフ用商品情報更新</h1>
+			<div id="form-area">
+			<div>
+				<form th:action="@{/staffProductList}" method="get">
+					<input class="button" type="submit" name="staffProductList" value="商品一覧画面"><br>
+				</form>
+				<form th:action="@{/staffMenu}" method="get">
+					<input class="button" type="submit" name="staffMenu" value="メニュー画面"><br>
+				</form>
+			</div>
+
+			<div>
+				<form th:action="@{/staffProductDetail/update}" th:object="${productForm}" method="post">
+					<label><input type="radio" th:field="${productForm.validFlag}" value="0"> 有効</label>
+					<label><input type="radio" th:field="${productForm.validFlag}" value="9"> 無効</label>
+					
+					<div th:if="${message}" class="error">
+						<p th:text="${message}"></p>
+					</div>
+
+					<table border="1">
+						<tr>
+							<td>商品コード</td>
+							<td th:text="*{productId}"></td>
+							<input type="hidden" th:field="*{productId}">
+						</tr>
+						<tr>
+							<td>商品名</td>
+							<td><input type="text" th:field="${productForm.productName}" size="70"></td>
+							<div th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}"></div>  
+
+						</tr>
+						<tr>
+							<td rowspan="2">カテゴリー</td>
+							<td th:text="${categorySession.categoryName}"></td>
+							<input type="hidden" th:field="*{categoryId}">
+						</tr>
+						<tr>
+							<td th:text="${categorySession.subcategoryName}" size="70"></td>
+							<input type="hidden" th:field="*{subcategoryId}">
+						</tr>
+						<tr>
+							<td>通常価格</td>
+							<td><input type="text" th:field="*{productPrice}"><span>円</span></td>
+							
+							 <div th:if="${#fields.hasErrors('productPrice')}" th:errors="*{productPrice}"></div> 
+						</tr>
+						<tr>
+							<td>割引価格</td>
+							<td>
+								<input type="text" th:field="*{productDiscountPrice}" th:value="${productForm.productDiscountPrice != 0 ? productForm.productDiscountPrice : ''}"><span>円 ※割引後の金額</span>
+							</td>
+							 <div th:if="${#fields.hasErrors('productDiscountPrice')}" th:errors="*{productDiscountPrice}"></div>
+						</tr>
+						<tr>
+							<td>画像ファイル名</td>
+							<td><input type="text" th:field="${productForm.productImage}" size="70"></td>
+						</tr>
+						<tr>
+							<td>サイズ</td>
+							<td><textarea th:field="${productForm.productSize}"></textarea></td>
+						</tr>
+						<tr>
+							<td>色</td>
+							<td><input type="text" th:field="${productForm.productColor}" size="70"></td>
+
+						</tr>
+						<tr>
+							<td>素材</td>
+							<td><input type="text" th:field="${productForm.productMaterial}"></td>
+
+						</tr>
+						<tr>
+							<td>重量</td>
+							<td><input type="text" th:field="${productForm.productWeight}"></td>
+
+						</tr>
+						<tr>
+							<td>梱包サイズ</td>
+							<td><textarea th:field="${productForm.productPackingsize}"></textarea></td>
+
+						</tr>
+						<tr>
+							<td>製造国</td>
+							<td><input type="text" th:field="${productForm.productManufacture}"></td>
+
+						</tr>
+						<tr>
+							<td>発売開始年月日</td>
+							<td><input type="date" th:field="*{productSaleStartday}" th:value="${productForm.productSaleStartday}"></td>
+							 <div th:if="${#fields.hasErrors('productSaleStartday')}" th:errors="*{productSaleStartday}"></div>
+							 </td>
+
+						</tr>
+						<tr>
+							<td>発売停止年月日</td>
+							<td><input type="date" th:field="*{productSaleStopday}" th:value="${productForm.productSaleStopday}" placeholder="yyyyMMdd形式"></td>
+							 <div th:if="${#fields.hasErrors('productSaleStopday')}" th:errors="*{productSaleStopday}"></div>
+						</tr>
+						<tr>
+							<td>コメント</td>
+							<td><textarea th:field="${productForm.comment}"></textarea></td>
+						</tr>
+					</table>
+					<input type="submit" value="更新">
+				</form>
+			</div>
+			</div>
+		</main>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+@charset "UTF-8";
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+}
+
+th {
+  background-color: rgb(192, 192, 192);
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px; /* 上下 左右の余白 */
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+.menu-container button {
+  width: 200px;
+  height: 50px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.menu-container .blue {
+  background-color: #1e90ff;
+}
+
+.menu-container .blue:hover {
+  background-color: #1c86ee;
+}
+
+.menu-container .red {
+  background-color: #ff6347;
+}
+
+.menu-container .red:hover {
+  background-color: #e5533f;
+}
+.invisible-button {
+  visibility: hidden;
+}
+
